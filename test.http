@@ -1,3 +1,19 @@
-GET localhost:1055/table_name?name=some%20name1|some%20name5554&counterpartyId=10
+GET localhost:1055/table_name?name=some%20name1|some%20name5554
 // id OR name : does not work. Need to be fixed?
-or(name=...|counter=...)
+
+###
+POST localhost:1055/table_name
+Content-Type: application/json
+
+{
+"id": "newId",
+"name": "saved"
+}
+
+###
+PUT localhost:1055/table_name?name=some%20name1|some%20name21
+Content-Type: application/json
+
+{
+  "name": "filtered updated name"
+}
