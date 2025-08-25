@@ -15,7 +15,7 @@ import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
-public class ListingController {
+public class EntitiesController {
 	/// schema + table method?
 
 	private final ViewtonJooqRepository repository;

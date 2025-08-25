@@ -17,3 +17,7 @@ Content-Type: application/json
 {
   "name": "filtered updated name"
 }
+
+###
+GET localhost:1055/openapi/table_name
+// id OR name : does not work. Need to be fixed?

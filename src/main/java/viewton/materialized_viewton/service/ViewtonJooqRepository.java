@@ -1,5 +1,8 @@
 package viewton.materialized_viewton.service;
 
+import core.viewton.ViewtonQueryMapper;
+import core.viewton.WherePredicatesConverter;
+import core.viewton.dto.ViewtonQuery;
 import lombok.RequiredArgsConstructor;
 import org.jooq.Condition;
 import org.jooq.DSLContext;
@@ -12,14 +15,10 @@ import org.jooq.UniqueKey;
 import org.jooq.UpdateSetMoreStep;
 import org.jooq.impl.DSL;
 import org.springframework.stereotype.Repository;
-import core.viewton.ViewtonQueryMapper;
-import core.viewton.WherePredicatesConverter;
-import core.viewton.dto.ViewtonQuery;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Repository
@@ -28,6 +27,7 @@ public class ViewtonJooqRepository {
 	// TODO: default page size from config
 
 	private final DSLContext dsl;
+	private final TableDSLResolver tableDSLResolver;
 
 	public Map<String, Object> saveEntity(
 			String schema,
@@ -35,10 +35,7 @@ public class ViewtonJooqRepository {
 			Map<String, Object> payload
 	) {
 
-		Table table = dsl.meta().getTables().stream()
-				.filter(t -> t.getQualifiedName().first().equals(schema)
-						&& t.getQualifiedName().last().equals(tableName))
-				.findFirst().orElseThrow();
+		Table table = tableDSLResolver.resolveTableDSL(schema, tableName);
 
 		Map<String, ? extends Field<?>> fields = Arrays.stream(table.fields())
 				.collect(Collectors.toMap(f -> f.getName().toLowerCase(), f -> f));
@@ -48,7 +45,7 @@ public class ViewtonJooqRepository {
 			Field<?> col = fields.get(e.getKey().toLowerCase());
 			if (col == null) continue;
 			Object v = coerce(e.getValue(), col);
-			ins = (ins == null) ? dsl.insertInto(table).set((Field<Object>) col, v)
+			ins = (ins == null) ? dsl.insertInto(table).set(col, v)
 					: ins.set((Field<Object>) col, v);
 		}
 
@@ -67,18 +64,9 @@ public class ViewtonJooqRepository {
 		ViewtonQuery viewtonQuery = ViewtonQueryMapper.of(params, 10);
 
 		// TODO: cache table!!!
-		Optional<Table<?>> tableMeta = dsl.meta().getTables().stream()
-				.filter(t -> t.getQualifiedName().first().equals(schema)
-						&& t.getQualifiedName().last().equals(tableName))
-				.findFirst();
-		if (tableMeta.isEmpty()) {
-			// replace it with standard exception
-			throw new IllegalStateException("Not found " + tableName);
-		}
+		Table table = tableDSLResolver.resolveTableDSL(schema, tableName);
 
-		Table<?> table = DSL.table(DSL.name(schema, tableName));
-
-		List<? extends Field<?>> fieldsList = Arrays.asList(tableMeta.get().fields());
+		List<? extends Field<?>> fieldsList = Arrays.asList(table.fields());
 
 		Map<String, ? extends Field<?>> fields = resolveAttributes(viewtonQuery, fieldsList);
 
@@ -124,26 +112,20 @@ public class ViewtonJooqRepository {
 	) {
 		ViewtonQuery viewtonQuery = ViewtonQueryMapper.of(params, 10);
 
-		Table table = dsl.meta().getTables().stream()
-				.filter(t -> t.getQualifiedName().first().equals(schema)
-						&& t.getQualifiedName().last().equals(tableName))
-				.findFirst().orElseThrow();
+		Table table = tableDSLResolver.resolveTableDSL(schema, tableName);
 
 		Map<String, ? extends Field<?>> fields = Arrays.stream(table.fields())
 				.collect(Collectors.toMap(f -> f.getName().toLowerCase(), f -> f));
 
 		UniqueKey<?> pk = table.getPrimaryKey();
-//		if (pk == null) throw new IllegalStateException("No primary key");
-
 		Condition whereCondition = buildWhereCondition(viewtonQuery, fields);
 
-		// SET для не-PK полів
 		UpdateSetMoreStep<?> upd = null;
 		for (Field<?> col : table.fields()) {
 			if (pk != null && pk.getFields().contains(col)) continue;
 			if (!payload.containsKey(col.getName())) continue;
 			Object v = coerce(payload.get(col.getName()), col);
-			upd = (upd == null) ? dsl.update(table).set((Field<Object>) col, v)
+			upd = (upd == null) ? dsl.update(table).set(col, v)
 					: upd.set((Field<Object>) col, v);
 		}
 
