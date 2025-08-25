@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: matview-v001
+  datasource:
+    url: jdbc:postgresql://localhost:5432/matview001
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+  jooq:
+    sql-dialect: POSTGRES
+
+server:
+  port: 1055

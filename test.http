@@ -1,0 +1,3 @@
+GET localhost:1055/table_name?name=some%20name1|some%20name5554&counterpartyId=10
+// id OR name : does not work. Need to be fixed?
+or(name=...|counter=...)
