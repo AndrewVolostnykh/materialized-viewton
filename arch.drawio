@@ -1,0 +1,160 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36" version="29.0.2" pages="3">
+  <diagram name="arch" id="KSlBu7Nb_DmA7pmKh7vj">
+    <mxGraphModel dx="2276" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-1" value="client db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="-160" y="260" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-2" value="materialized viewton" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-3" value="local psql" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="245" y="160" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-4" value="local redis" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="203" y="400" width="145" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-5" value="" style="endArrow=classic;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="J7xB0Zpk-xGcClzHdiFY-2" target="J7xB0Zpk-xGcClzHdiFY-1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30" y="240" as="sourcePoint" />
+            <mxPoint x="340" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-6" value="requests, dsl" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="J7xB0Zpk-xGcClzHdiFY-5">
+          <mxGeometry x="-0.2667" y="4" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-7" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" edge="1" parent="1" source="J7xB0Zpk-xGcClzHdiFY-2" target="J7xB0Zpk-xGcClzHdiFY-3">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="210" as="sourcePoint" />
+            <mxPoint x="170" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-9" value="rule engine" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="J7xB0Zpk-xGcClzHdiFY-7">
+          <mxGeometry x="0.0692" y="2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-10" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="J7xB0Zpk-xGcClzHdiFY-2" target="J7xB0Zpk-xGcClzHdiFY-4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="320" y="330" as="sourcePoint" />
+            <mxPoint x="370" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-13" value="hot data and cache&lt;div&gt;dsl, rule data&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="J7xB0Zpk-xGcClzHdiFY-10">
+          <mxGeometry x="-0.3427" y="3" relative="1" as="geometry">
+            <mxPoint x="24" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-11" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fillColor=#a20025;strokeColor=#6F0000;" edge="1" parent="1" source="J7xB0Zpk-xGcClzHdiFY-4" target="J7xB0Zpk-xGcClzHdiFY-3">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="250" y="370" as="sourcePoint" />
+            <mxPoint x="300" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J7xB0Zpk-xGcClzHdiFY-12" value="rule engine data sync???&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="J7xB0Zpk-xGcClzHdiFY-11">
+          <mxGeometry x="0.0748" y="-5" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="LG-rsPKfcUysUgjA8GrD" name="in app components">
+    <mxGraphModel dx="1426" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="5D3-REnm5ZxiVwv9sVHe-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;" vertex="1" parent="1">
+          <mxGeometry x="10" y="230" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5D3-REnm5ZxiVwv9sVHe-7" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="200" y="660" as="sourcePoint" />
+            <mxPoint x="200" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5D3-REnm5ZxiVwv9sVHe-8" value="cache layer" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="10" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="5D3-REnm5ZxiVwv9sVHe-9" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="400" y="660" as="sourcePoint" />
+            <mxPoint x="400" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5D3-REnm5ZxiVwv9sVHe-10" value="psql cache impl" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;" vertex="1" parent="1">
+          <mxGeometry x="230" y="120" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5D3-REnm5ZxiVwv9sVHe-11" value="redis cache impl" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;" vertex="1" parent="1">
+          <mxGeometry x="230" y="330" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="veHJxPxofEafMNyzK2rm-1" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="660" as="sourcePoint" />
+            <mxPoint x="600" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="veHJxPxofEafMNyzK2rm-2" value="persistence" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="460" y="10" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="veHJxPxofEafMNyzK2rm-3" value="psql" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;" vertex="1" parent="1">
+          <mxGeometry x="440" y="120" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="veHJxPxofEafMNyzK2rm-4" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="910" y="660" as="sourcePoint" />
+            <mxPoint x="910" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="veHJxPxofEafMNyzK2rm-5" value="logs" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="730" y="10" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-1" value="&lt;ul data-start=&quot;3255&quot; data-end=&quot;3379&quot;&gt;&lt;li data-start=&quot;3255&quot; data-end=&quot;3287&quot;&gt;&lt;p data-start=&quot;3257&quot; data-end=&quot;3287&quot;&gt;Structured logging (JSON logs)&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3288&quot; data-end=&quot;3304&quot;&gt;&lt;p data-start=&quot;3290&quot; data-end=&quot;3304&quot;&gt;Correltion ID&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3305&quot; data-end=&quot;3325&quot;&gt;&lt;p data-start=&quot;3307&quot; data-end=&quot;3325&quot;&gt;Query explain mode&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3326&quot; data-end=&quot;3348&quot;&gt;&lt;p data-start=&quot;3328&quot; data-end=&quot;3348&quot;&gt;Rule execution trace&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3349&quot; data-end=&quot;3379&quot;&gt;&lt;p data-start=&quot;3351&quot; data-end=&quot;3379&quot;&gt;Feature flags (infra toggle)&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3349&quot; data-end=&quot;3379&quot;&gt;&lt;p data-start=&quot;3351&quot; data-end=&quot;3379&quot;&gt;Jackson Streams&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="610" y="130" width="270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-2" value="Connection pool (Hikari)&lt;br&gt;Prepared statements cache&lt;br&gt;Execution plans reuse&lt;div&gt;Flyway / Liquibase&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="415" y="210" width="170" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-3" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1200" y="660" as="sourcePoint" />
+            <mxPoint x="1200" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-4" value="features" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="10" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-5" value="events publishing&lt;div&gt;Spring WebFlux streaming&lt;/div&gt;&lt;div&gt;open api&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="940" y="50" width="240" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-6" value="tactics" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="10" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-7" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1480" y="660" as="sourcePoint" />
+            <mxPoint x="1480" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KI4-7WQHaPzpDKm9gIz1-8" value="memory firs, latency later" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="70" width="240" height="220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="Q4DmAROesb_3SrLSwMzv" name="use it">
+    <mxGraphModel dx="1426" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="W6gBZAimwwAMJwUi5Wjk-1" value="&lt;ul data-start=&quot;3255&quot; data-end=&quot;3379&quot;&gt;&lt;li data-start=&quot;3255&quot; data-end=&quot;3287&quot;&gt;&lt;p data-start=&quot;3257&quot; data-end=&quot;3287&quot;&gt;Structured logging (JSON logs)&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3288&quot; data-end=&quot;3304&quot;&gt;&lt;p data-start=&quot;3290&quot; data-end=&quot;3304&quot;&gt;Correltion ID&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3305&quot; data-end=&quot;3325&quot;&gt;&lt;p data-start=&quot;3307&quot; data-end=&quot;3325&quot;&gt;Query explain mode&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3326&quot; data-end=&quot;3348&quot;&gt;&lt;p data-start=&quot;3328&quot; data-end=&quot;3348&quot;&gt;Rule execution trace&lt;/p&gt;&lt;/li&gt;&lt;li data-start=&quot;3349&quot; data-end=&quot;3379&quot;&gt;&lt;p data-start=&quot;3351&quot; data-end=&quot;3379&quot;&gt;Feature flags (infra toggle)&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="320" width="270" height="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -39,7 +39,6 @@ public class OpenapiProvider {
 		ObjectNode components = root.putObject("components");
 		ObjectNode schemas = components.putObject("schemas");
 
-		// 2 схеми: Record (вся таблиця), RecordInput (для POST/PATCH)
 		ObjectNode record = schemas.putObject(cap(schema, name) + "Record");
 		ObjectNode recordProps = record.putObject("properties");
 		ArrayNode reqd = record.putArray("required");
@@ -49,12 +48,11 @@ public class OpenapiProvider {
 
 		for (Field<?> f : table.fields()) {
 			String col = f.getName();
-			DataType dt = f.getDataType();
+			DataType<?> dt = f.getDataType();
 			ObjectNode prop = recordProps.putObject(col);
 			mapType(dt, prop);
 			if (!dt.nullable()) reqd.add(col);
 
-			// у вхідній схемі зазвичай всі поля optional, крім тих, що NOT NULL без дефолтів
 			ObjectNode ip = inputProps.putObject(col);
 			mapType(dt, ip);
 		}
@@ -65,7 +63,7 @@ public class OpenapiProvider {
 		ObjectNode parameters = components.putObject("parameters");
 		parameters.set("limit", param("limit", "query", "integer", "Max rows to return", "50"));
 		parameters.set("offset", param("offset", "query", "integer", "Rows to skip", "0"));
-		// приклад універсального фільтру (далі можеш згенерувати по кожній колонці)
+
 		parameters.set("filter", param("filter", "query", "string", "Filter expression, e.g. id=eq.123", null));
 		parameters.set("fields", param("fields", "query", "string", "Comma-separated projection", null));
 		parameters.set("sort", param("sort", "query", "string", "Sort, e.g. -created_at,name", null));
@@ -187,7 +185,6 @@ public class OpenapiProvider {
 	}
 
 	private void mapType(DataType<?> dt, ObjectNode prop) {
-		// дуже спрощене маплення — розшириш під свої типи
 		String base = dt.getTypeName().toLowerCase();
 		switch (base) {
 			case "int2": case "int4": case "int8": case "serial": case "bigserial":
@@ -206,7 +203,6 @@ public class OpenapiProvider {
 			case "text": case "varchar": case "char": default:
 				prop.put("type", "string");
 		}
-		if (!dt.nullable()) prop.put("nullable", false);
-		else prop.put("nullable", true);
+		prop.put("nullable", dt.nullable());
 	}
 }

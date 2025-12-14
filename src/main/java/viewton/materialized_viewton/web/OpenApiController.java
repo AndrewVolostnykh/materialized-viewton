@@ -31,9 +31,19 @@ public class OpenApiController {
 
 	private static String baseUrl(HttpServletRequest req) {
 		String scheme = req.getHeader("X-Forwarded-Proto");
-		if (scheme == null) scheme = req.getScheme();
+		if (scheme == null) {
+			scheme = req.getScheme();
+		}
+
 		String host = req.getHeader("Host");
-		if (host == null) host = req.getServerName() + (req.getServerPort() != 80 && req.getServerPort() != 443 ? ":" + req.getServerPort() : "");
+		if (host == null) {
+			host = req.getServerName() + (
+				req.getServerPort() != 80 && req.getServerPort() != 443
+					? ":" + req.getServerPort()
+					: ""
+			);
+		}
+
 		return scheme + "://" + host + "/api";
 	}
 }

@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.jooq.Table;
 import org.springframework.stereotype.Service;
+import viewton.materialized_viewton.cache.TableDslCache;
 import viewton.materialized_viewton.core.exception.ValidationException;
 
 @Service
@@ -11,9 +12,15 @@ import viewton.materialized_viewton.core.exception.ValidationException;
 public class TableDSLResolver {
 
 	private final DSLContext dsl;
+	private final TableDslCache tableDslCache;
+
 	// TODO: add cache for tables. It is not correct to read DSL every time
 	public Table<?> resolveTableDSL(String schema, String tableName) {
-		return dsl.meta().getTables().stream()
+		if (tableDslCache.get(schema, tableName).isPresent()) {
+			return tableDslCache.get(schema, tableName).get();
+		}
+
+		Table<?> tableDsl = dsl.meta().getTables().stream()
 				.filter(table -> table.getQualifiedName().first().equals(schema)
 						&& table.getQualifiedName().last().equals(tableName))
 				.findFirst()
@@ -23,5 +30,9 @@ public class TableDSLResolver {
 						tableName,
 						schema
 				));
+
+		tableDslCache.put(tableDsl, schema, tableName);
+
+		return tableDsl;
 	}
 }
